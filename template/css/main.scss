@@ -12,20 +12,6 @@ $font-specific: Chunkfive;
             background-size: $bg-size;
 }
 
-.page-bg {
-    background: url('../images/bg_landing.jpg');
-    -moz-filter: blur(0.5px);
-    -o-filter: blur(0.5px);
-    -ms-filter: blur(0.5px);
-    filter: blur(0.5px);
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    z-index: -1;
-}
-
 /* Search Form */
 .search-form button {
     margin-top: 10px;
@@ -33,11 +19,20 @@ $font-specific: Chunkfive;
 
 /* For the landing page */
 
-
 .landing-page {
-    background: url(../images/bg_landing.jpg) no-repeat center center fixed;    
+    background: url(../images/bg_landing.jpg) no-repeat center center fixed;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;    
     @include background-size(cover);
     padding: 0 20px 0 20px;
+    overflow: auto;
+}
+
+.landing-page {
 
     .input-field {
         margin-top:0;
