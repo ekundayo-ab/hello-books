@@ -64,6 +64,30 @@ class Helper {
 
   /**
    *
+   * @description Ensures all inputs are validated
+   * @static
+   * @param {any} req
+   * @returns isValid and errors
+   *
+   * @memberOf Helper
+   */
+  static userValidation(req) {
+    const errors = {};
+    for (let i = 0; i < 4; i += 1) {
+      const field = Object.values(req.body)[i];
+      if (field === (undefined || null || '') || /^\s+$/.test(field)) {
+        const theKey = Object.keys(req.body)[i]; // eslint-disable-line no-unused-vars
+        errors[theKey] = 'This field is required';
+      }
+    }
+    return {
+      isValid: isEmpty(errors),
+      errors,
+    };
+  }
+
+  /**
+   *
    *
    * @static
    * @description Ensures email supplied is a valid email address
