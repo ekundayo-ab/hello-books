@@ -1,6 +1,4 @@
 const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const CleanWebpackPlugin = require('clean-webpack-plugin');
 const webpack = require('webpack');
 
 // export default {
@@ -13,11 +11,12 @@ module.exports = {
     path: path.resolve(__dirname, './client/dist'),
     publicPath: '/',
   },
-  devtool: 'inline-source-map',
+  devtool: 'eval',
   resolve: {
     extensions: ['.js', '.jsx'],
   },
   devServer: {
+    contentBase: path.resolve(__dirname, './client/public'),
     historyApiFallback: true,
     hot: true,
     inline: true,
@@ -32,55 +31,25 @@ module.exports = {
     },
   },
   plugins: [
-    new CleanWebpackPlugin(['client/dist']),
-    new HtmlWebpackPlugin({
-      title: 'Hello-Books',
-      template: 'client/public/index.html',
-      inject: 'body',
-    }),
     new webpack.HotModuleReplacementPlugin(),
   ],
   module: {
     rules: [
       {
-        test: /\.scss$/,
+        test: /\.(scss|css)$/,
         exclude: /node_modules/,
-        use: [{
-          loader: 'style-loader',
-        }, {
-          loader: 'css-loader',
-          options: {
-            sourceMap: true,
-          },
-        }, {
-          loader: 'sass-loader',
-          options: {
-            sourceMap: true,
-          },
-        }],
+        use: [
+          { loader: 'style-loader' },
+          { loader: 'css-loader' },
+          { loader: 'sass-loader' },
+        ],
       },
       {
-        test: /\.css$/,
-        exclude: /node_modules/,
-        use: ['style-loader', 'css-loader'],
-      },
-      {
-        test: /\.(png|jpg|gif)$/,
+        test: /\.(png|jpg|gif|woff|woff2|eot|ttf|otf)$/,
         exclude: /node_modules/,
         use: [
           'file-loader',
         ],
-      },
-      {
-        test: /\.(woff|woff2|eot|ttf|otf)$/,
-        exclude: /node_modules/,
-        use: [
-          'file-loader',
-        ],
-      },
-      {
-        test: /\.svg$/,
-        loader: 'raw-loader',
       },
       {
         test: /\.(jsx|js)$/,
@@ -89,7 +58,6 @@ module.exports = {
         exclude: /node_modules/,
         query: {
           cacheDirectory: true,
-          presets: ['react', 'es2015'],
         },
       },
     ],
